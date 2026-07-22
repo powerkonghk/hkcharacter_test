@@ -176,15 +176,25 @@
           <td>對齊政府互通／入境姓名相關字集</td>
         </tr>
         <tr>
-          <td><span class="tag stress">Stress</span></td>
-          <td>Ext B 首尾等極罕字（如 U+20000）</td>
-          <td>測字型「是否完整 Ext B」，<strong>非</strong> ImmD 核心姓名表</td>
+          <td><span class="tag hkscs">HKSCS Ext B extremes</span></td>
+          <td>
+            在 <strong>HKSCS（Big5-HKSCS 映射）</strong> 內、落在 Ext B 的碼位中：
+            最低 <strong>U+20021 𠀡</strong>、最高 <strong>U+2A6A9 𪚩</strong>
+            <span class="muted">（約 1,682 個 Ext B 字中的首尾）</span>
+          </td>
+          <td>測「HKSCS 所需 Ext B 範圍」端點 — <strong>不是</strong> Unicode Ext B 整區首尾</td>
+        </tr>
+        <tr>
+          <td><span class="tag stress">ISO Ext B block stress</span></td>
+          <td>Unicode Ext B 整區首尾（如 U+20000、U+2A6D6）</td>
+          <td>測字型是否接近「完整 Ext B」· <strong>不屬於 HKSCS 測試</strong></td>
         </tr>
       </tbody>
     </table>
     <p class="muted" style="margin:8px 0 0">
       完整 HKSCS-2016 約 <strong>5,033</strong> 字；本頁用<strong>分層代表性樣本</strong>方便手機測試。
       下方可貼上完整碼位清單做全量檢查。
+      HKSCS Ext B 端點由 Python <span class="mono">big5hkscs</span> 全掃描推導（HKSCS Big5 對映主體；2016 橫向增收多為 BMP）。
     </p>
   </div>
 
@@ -232,7 +242,8 @@
       <button type="button" data-filter="bmp">僅 BMP</button>
       <button type="button" data-filter="nonbmp">僅 non-BMP (32-bit)</button>
       <button type="button" data-filter="extb">Ext B</button>
-      <button type="button" data-filter="stress">壓力測試</button>
+      <button type="button" data-filter="hkscs-extb-extremes">HKSCS Ext B 端點</button>
+      <button type="button" data-filter="stress">ISO 區塊壓力</button>
       <button type="button" data-filter="name">姓名向</button>
     </div>
   </div>
@@ -316,6 +327,16 @@
       { ch: "鿐", cp: 0x9FD0, std: "HKSCS", group: "HKSCS-2016", note: "HKSCS-2016 相關映射字", tags: ["hkscs", "bmp"] },
       { ch: "鱇", cp: 0x9C47, std: "HKSCS", group: "HKSCS-2016", note: "HKSCS-2016 增收相關", tags: ["hkscs", "bmp"] },
 
+      // ========== HKSCS Ext B range extremes (min/max among HKSCS-mapped Ext B cps) ==========
+      // Source: full scan of Python codec big5hkscs → 1682 Ext B cps; min U+20021, max U+2A6A9
+      // NOT the same as Unicode Ext B block start/end (U+20000 / U+2A6DF).
+      { ch: "𠀡", cp: 0x20021, std: "HKSCS", group: "HKSCS-ExtB-extremes", note: "HKSCS Ext B 範圍 · 最低碼位 U+20021（非區塊 U+20000）", tags: ["hkscs", "iso10646", "nonbmp", "extb", "hkscs-extb-extremes", "name"] },
+      { ch: "𠀾", cp: 0x2003E, std: "HKSCS", group: "HKSCS-ExtB-extremes", note: "HKSCS Ext B · 次低樣本 U+2003E", tags: ["hkscs", "iso10646", "nonbmp", "extb", "hkscs-extb-extremes"] },
+      { ch: "𠁆", cp: 0x20046, std: "HKSCS", group: "HKSCS-ExtB-extremes", note: "HKSCS Ext B · 低端樣本 U+20046", tags: ["hkscs", "iso10646", "nonbmp", "extb", "hkscs-extb-extremes"] },
+      { ch: "𪙊", cp: 0x2A64A, std: "HKSCS", group: "HKSCS-ExtB-extremes", note: "HKSCS Ext B · 高端樣本 U+2A64A", tags: ["hkscs", "iso10646", "nonbmp", "extb", "hkscs-extb-extremes"] },
+      { ch: "𪙛", cp: 0x2A65B, std: "HKSCS", group: "HKSCS-ExtB-extremes", note: "HKSCS Ext B · 次高樣本 U+2A65B", tags: ["hkscs", "iso10646", "nonbmp", "extb", "hkscs-extb-extremes"] },
+      { ch: "𪚩", cp: 0x2A6A9, std: "HKSCS", group: "HKSCS-ExtB-extremes", note: "HKSCS Ext B 範圍 · 最高碼位 U+2A6A9（非區塊末端 U+2A6D6）", tags: ["hkscs", "iso10646", "nonbmp", "extb", "hkscs-extb-extremes", "name"] },
+
       // ========== HKSCS name / Ext-B (non-BMP) — high value for HK ==========
       { ch: "𠝹", cp: 0x20779, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B · 港粵「切」向 · non-BMP", tags: ["hkscs", "iso10646", "nonbmp", "extb", "name"] },
       { ch: "𨋢", cp: 0x282E2, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B · 港「𨋢」（lift）", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
@@ -330,10 +351,10 @@
       { ch: "𨳒", cp: 0x28CD2, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B（覆蓋測試）", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
       { ch: "𧃰", cp: 0x270F0, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "HKSCS 映射修訂相關（Ext B）", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
 
-      // ========== ISO 10646 structure — Ext B stress (not necessarily HKSCS names) ==========
-      { ch: "𠀀", cp: 0x20000, std: "ISO10646", group: "ISO10646-ExtB-stress", note: "Ext B 區塊首 U+20000 · 壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
-      { ch: "𪚥", cp: 0x2A6A5, std: "ISO10646", group: "ISO10646-ExtB-stress", note: "極複雜 Ext B · 壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
-      { ch: "𪛖", cp: 0x2A6D6, std: "ISO10646", group: "ISO10646-ExtB-stress", note: "Ext B 近末端 · 壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
+      // ========== ISO 10646 Ext B BLOCK stress — NOT HKSCS extremes ==========
+      { ch: "𠀀", cp: 0x20000, std: "ISO10646", group: "ISO10646-ExtB-block-stress", note: "【非 HKSCS】Unicode Ext B 區塊首 U+20000 · 整區壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
+      { ch: "𪚥", cp: 0x2A6A5, std: "ISO10646", group: "ISO10646-ExtB-block-stress", note: "【非 HKSCS】極複雜 Ext B · 區塊壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
+      { ch: "𪛖", cp: 0x2A6D6, std: "ISO10646", group: "ISO10646-ExtB-block-stress", note: "【非 HKSCS】Unicode Ext B 近末端 U+2A6D6 · 整區壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
 
       // ========== ISO 10646 — later extensions (expect many FAIL) ==========
       { ch: "𫝀", cp: 0x2B740, std: "ISO10646", group: "ISO10646-ExtD", note: "Ext D 起點附近 · 多數裝置缺字", tags: ["iso10646", "nonbmp", "stress"] },
@@ -377,6 +398,7 @@
       if (filter === "bmp") return sample.cp <= 0xFFFF;
       if (filter === "nonbmp") return sample.cp > 0xFFFF;
       if (filter === "extb") return sample.tags.includes("extb");
+      if (filter === "hkscs-extb-extremes") return sample.tags.includes("hkscs-extb-extremes");
       if (filter === "stress") return sample.tags.includes("stress");
       if (filter === "name") return sample.tags.includes("name");
       return true;

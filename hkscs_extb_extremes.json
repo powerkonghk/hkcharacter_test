@@ -1,0 +1,11 @@
+{
+  "source": "Python big5hkscs codec full scan (HKSCS Big5-mapped repertoire through 2008-era + mappings)",
+  "extB_count": 1682,
+  "min_cp": 131105,
+  "min_hex": "0x20021",
+  "min_char": "𠀡",
+  "max_cp": 173737,
+  "max_hex": "0x2a6a9",
+  "max_char": "𪚩",
+  "note": "HKSCS-2016 Unicode-only horizontal adds are mostly BMP; Ext B min/max dominated by Big5-HKSCS map"
+}

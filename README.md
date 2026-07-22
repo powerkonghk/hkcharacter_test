@@ -1,28 +1,45 @@
-﻿# HK Character Test
+﻿# HK Character Test — HKSCS + ISO/IEC 10646
 
-Mobile HTML smoke test for Hong Kong rare Chinese characters, including non-BMP / Extension B ("32-bit") characters.
+Public mobile font smoke test for Hong Kong government-oriented Chinese characters.
 
-## Open the test page
+## Open the page
 
-**GitHub Pages (after enabled):** https://powerkonghk.github.io/hkcharacter_test/
+**https://powerkonghk.github.io/hkcharacter_test/**
 
-Or open raw HTML via:
+## What is covered
 
-- https://powerkonghk.github.io/hkcharacter_test/index.html
-- https://htmlpreview.github.io/?https://github.com/powerkonghk/hkcharacter_test/blob/main/index.html
-
-## Pass / fail rule
-
-| What you see | Result |
+| Standard | Meaning |
 | --- | --- |
-| Character is shown | **PASS** |
-| Empty space / blank / tofu box | **FAIL** |
+| **ISO/IEC 10646** | International character encoding (aligned with Unicode). Official HK government encoding base. **Not ISO 646** (7-bit Latin). |
+| **HKSCS** | Hong Kong Supplementary Character Set — government supplementary repertoire (names, places, Cantonese, etc.) |
 
-## Files
+### Sample groups on the page
 
-- `index.html` — main test page
-- `test_rare_chinese_mobile.html` — same content (alternate name)
+- ISO 10646 BMP everyday names
+- HKSCS Cantonese / local BMP
+- Extension A (BMP)
+- HKSCS-2016 horizontal / preferred forms
+- HKSCS Extension B (non-BMP / 32-bit)
+- ISO 10646 Ext B stress (U+20000, U+2A6D6, …)
+- Later extensions C/D/E/F/G sampling
+
+### Pass / fail
+
+| See | Result |
+| --- | --- |
+| Character visible | **PASS** |
+| Empty / blank / tofu | **FAIL** |
+
+### Filters
+
+All · HKSCS · ISO 10646 structure · BMP only · non-BMP · Ext B · stress · name-oriented
+
+### Full HKSCS list
+
+Paste full code points from [data.gov.hk HKSCS open data](https://data.gov.hk/en-data/dataset/hk-ogcio-ogcio_hp-hong-kong-supplementary-character-set-related-information) into the custom box (`U+XXXX` format supported).
 
 ## Note
 
-HTML display success means the **phone can render** those glyphs. It does **not** automatically prove portable PDF font embedding is fixed.
+- HTML display success ≠ portable PDF success (still need font embed for PDF).
+- Ext B stress cases are coverage probes, not the ImmD core name list.
+- Align corporate name systems to **HKSCS + ISO 10646**, not full Ext B alone.

@@ -3,284 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>HK Rare Chinese + 32-bit (Non-BMP) Mobile Font Test</title>
+  <title>HKSCS + ISO/IEC 10646 流動字型測試 | Hong Kong Character Test</title>
   <style>
     :root {
       --ok: #0a7a32;
       --warn: #b36b00;
       --bad: #b00020;
-      --bg: #f6f7f9;
+      --bg: #f4f6f8;
       --card: #fff;
       --text: #1a1a1a;
       --muted: #5c6570;
       --border: #d8dee6;
       --accent: #0b57d0;
+      --hk: #00695c;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang HK", "PingFang TC",
-        "Noto Sans CJK HK", "Noto Sans HK", "Hiragino Sans CNS", "Microsoft JhengHei",
-        "Source Han Sans HC", sans-serif;
+        "Noto Sans CJK HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 16px;
-      padding-bottom: 48px;
+      padding: 14px;
+      padding-bottom: 56px;
     }
-    h1 { font-size: 1.25rem; margin: 0 0 8px; }
-    h2 { font-size: 1.05rem; margin: 0 0 10px; }
+    h1 { font-size: 1.2rem; margin: 0 0 6px; }
+    h2 { font-size: 1.02rem; margin: 0 0 10px; }
     p { margin: 0 0 10px; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin: 12px 0;
+      padding: 12px 14px;
+      margin: 10px 0;
       box-shadow: 0 1px 2px rgba(0,0,0,.04);
     }
-    .banner {
-      border-left: 4px solid var(--warn);
-      background: #fff8e8;
-    }
-    .banner.ok-ish { border-left-color: var(--accent); background: #eef4ff; }
-    .banner.bad { border-left-color: var(--bad); background: #fdecee; }
-    code, .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86em;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 6px;
-      text-align: left;
-      vertical-align: top;
-    }
-    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
-    .glyph {
-      font-size: 2rem;
-      line-height: 1.2;
-      min-width: 2.4rem;
-      display: inline-block;
-      text-align: center;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
-      background: #fafbfc;
-    }
-    .glyph.lg { font-size: 2.6rem; padding: 8px 12px; }
+    .banner { border-left: 4px solid var(--warn); background: #fff8e8; }
+    .banner.info { border-left-color: var(--accent); background: #eef4ff; }
+    .banner.hk { border-left-color: var(--hk); background: #e8f5f3; }
     .tag {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      margin-right: 4px;
-      margin-bottom: 2px;
+      margin: 0 3px 2px 0;
     }
-    .tag.bmp { background: #e6f4ea; color: var(--ok); }
-    .tag.sip { background: #e8f0fe; color: var(--accent); }
-    .tag.tip { background: #f3e8fd; color: #6a1b9a; }
     .tag.pass { background: #e6f4ea; color: var(--ok); }
     .tag.fail { background: #fdecee; color: var(--bad); }
     .tag.unknown { background: #fff3e0; color: var(--warn); }
-    .tag.hk { background: #e0f2f1; color: #00695c; }
+    .tag.bmp { background: #e6f4ea; color: var(--ok); }
+    .tag.sip { background: #e8f0fe; color: var(--accent); }
+    .tag.tip { background: #f3e8fd; color: #6a1b9a; }
+    .tag.hkscs { background: #e0f2f1; color: var(--hk); }
+    .tag.iso { background: #e3f2fd; color: #1565c0; }
+    .tag.stress { background: #fce4ec; color: #c2185b; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    button, .btn {
+    button {
       appearance: none;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       font: inherit;
       font-weight: 600;
       cursor: pointer;
     }
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.active-filter { outline: 2px solid var(--accent); background: #e8f0fe; }
     button:active { transform: scale(0.98); }
-    textarea {
-      width: 100%;
-      min-height: 88px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font: inherit;
-      font-size: 1.25rem;
-      resize: vertical;
+    .glyph {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      min-width: 2.6rem;
+      display: inline-block;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: #fafbfc;
     }
-    .row-meta { font-size: 0.8rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 5px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .row-meta { font-size: 0.78rem; color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82em; }
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
       gap: 8px;
     }
     .stat {
       background: #fafbfc;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 8px;
       text-align: center;
     }
-    .stat b { display: block; font-size: 1.4rem; }
-    .legend span { margin-right: 10px; white-space: nowrap; }
-    #env { font-size: 0.85rem; word-break: break-all; }
-    .compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    @media (max-width: 520px) {
-      .compare { grid-template-columns: 1fr; }
-      th:nth-child(4), td:nth-child(4) { display: none; }
-    }
-    .font-box {
+    .stat b { display: block; font-size: 1.3rem; }
+    textarea {
+      width: 100%;
+      min-height: 80px;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
-      background: #fafbfc;
+      font: inherit;
+      font-size: 1.15rem;
+      resize: vertical;
     }
-    .font-box .label { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
-    .print-only { display: none; }
+    #env { font-size: 0.8rem; word-break: break-all; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .section-title {
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--hk);
+    }
+    tr.hidden-row { display: none; }
+    @media (max-width: 560px) {
+      th:nth-child(4), td:nth-child(4) { display: none; }
+    }
     @media print {
-      body { background: #fff; }
       .no-print { display: none !important; }
-      .print-only { display: block; }
+      body { background: #fff; }
       .card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
-  <h1>HK Rare Chinese Character Test (Mobile HTML)</h1>
+  <h1>HKSCS + ISO/IEC 10646 字型測試</h1>
   <p class="muted">
-    UTF-8 page · includes BMP (≤ U+FFFF) and non-BMP / “32-bit” CJK (U+10000+, Extension B+) ·
-    open on iPhone Safari / Android Chrome
+    香港政府互通字元（HKSCS）＋國際編碼（ISO/IEC 10646／Unicode）流動顯示測試 ·
+    <strong>見到字 = PASS</strong> · <strong>空白／□ = FAIL</strong>
   </p>
 
-  <div class="card banner ok-ish">
-    <h2>Your pass / fail rule (display compatibility)</h2>
+  <div class="card banner info">
+    <h2>標準說明（請先讀）</h2>
+    <p>
+      你提到的 <strong>ISO646</strong> 在業界常與下列兩者混淆：
+    </p>
+    <ul>
+      <li><strong>ISO/IEC 646</strong>：7-bit 拉丁字元（接近 ASCII）— <em>不是</em> 香港中文姓名標準</li>
+      <li><strong>ISO/IEC 10646</strong>：國際多文種編碼（與 Unicode 對應）— <strong>香港政府正式採用</strong>，與 HKSCS 一齊用</li>
+    </ul>
+    <p style="margin-bottom:0">
+      本頁按香港政府公開框架測試：
+      <span class="tag iso">ISO/IEC 10646</span> +
+      <span class="tag hkscs">HKSCS</span>
+      （不是 ISO 646）。
+    </p>
+  </div>
+
+  <div class="card banner hk">
+    <h2>覆蓋範圍</h2>
     <table>
       <thead>
-        <tr><th>What you see</th><th>Result</th><th>Meaning</th></tr>
+        <tr><th>類別</th><th>內容</th><th>意義</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Real Chinese character is visible</strong> (strokes shown)</td>
-          <td><span class="tag pass">PASS</span></td>
-          <td>This phone can display that character (font compatibility OK for on-screen HTML)</td>
+          <td><span class="tag iso">ISO 10646</span></td>
+          <td>BMP 常用字、Ext A、SIP Ext B、Ext C 抽樣、區塊首尾壓力字</td>
+          <td>國際編碼各平面能否解碼／顯示</td>
         </tr>
         <tr>
-          <td><strong>Empty space</strong>, blank cell, nothing drawn</td>
-          <td><span class="tag fail">FAIL</span></td>
-          <td>Character compatibility failed on this device</td>
+          <td><span class="tag hkscs">HKSCS</span></td>
+          <td>港式補充字抽樣（粵語、人名向、Ext B 港字、2016 橫向增收字形等）</td>
+          <td>對齊政府互通／入境姓名相關字集</td>
         </tr>
         <tr>
-          <td>Empty box / tofu <span class="glyph" style="font-size:1.2rem;padding:0 6px">□</span> / question mark / dotted box</td>
-          <td><span class="tag fail">FAIL</span></td>
-          <td>Also treat as failed (missing glyph placeholder)</td>
+          <td><span class="tag stress">Stress</span></td>
+          <td>Ext B 首尾等極罕字（如 U+20000）</td>
+          <td>測字型「是否完整 Ext B」，<strong>非</strong> ImmD 核心姓名表</td>
         </tr>
       </tbody>
     </table>
-    <p class="muted" style="margin:10px 0 0">
-      Mark each row yourself with the buttons below (your eyes are the source of truth).
-      Auto heuristic is only a helper and may be wrong.
+    <p class="muted" style="margin:8px 0 0">
+      完整 HKSCS-2016 約 <strong>5,033</strong> 字；本頁用<strong>分層代表性樣本</strong>方便手機測試。
+      下方可貼上完整碼位清單做全量檢查。
     </p>
   </div>
 
   <div class="card banner">
-    <h2>Scope of this test</h2>
-    <p style="margin-bottom:0">
-      This page only tests <strong>mobile HTML / browser display</strong>.
-      PASS here = device can show the character.
-      It does <strong>not</strong> automatically prove portable PDF embedding is fixed — test PDF separately later.
-    </p>
-  </div>
-
-  <div class="card banner ok-ish">
-    <h2>What “32-bit Chinese character” means here</h2>
-    <p>
-      People often say “32-bit Chinese” for characters <strong>outside the Basic Multilingual Plane (BMP)</strong>:
-    </p>
-    <ul>
-      <li><strong>BMP</strong>: U+0000–U+FFFF (common CJK + Extension A) — one UTF-16 code unit</li>
-      <li><strong>Non-BMP / SIP</strong>: U+10000+ (Extension B, C, D…) — needs a <strong>UTF-16 surrogate pair</strong> (two 16-bit units), one UTF-32 code point, usually <strong>4 UTF-8 bytes</strong></li>
-    </ul>
-    <p class="muted" style="margin-bottom:0">
-      Many old systems and some naive PDF/string APIs break on surrogate pairs even when “normal Chinese” works.
-      This page explicitly tests those.
+    <h2>評分規則</h2>
+    <p style="margin:0">
+      <span class="tag pass">PASS</span> 你看得見該字筆畫 ·
+      <span class="tag fail">FAIL</span> 空白／沒有字／豆腐框 □ ·
+      以<strong>肉眼</strong>為準（自動偵測只供參考）
     </p>
   </div>
 
   <div class="card no-print">
-    <h2>Device / browser</h2>
+    <h2>裝置</h2>
     <div id="env" class="mono"></div>
     <div class="controls">
-      <button type="button" class="primary" id="btnRecheck">Re-run glyph checks</button>
-      <button type="button" id="btnPrint">Print / Save as PDF (system)</button>
-      <button type="button" id="btnCopyReport">Copy text report</button>
-    </div>
-    <p class="muted" style="margin-top:10px;margin-bottom:0">
-      “Save as PDF” from the browser still uses system fonts and is <strong>not</strong> the same as your app’s PDF engine.
-    </p>
-  </div>
-
-  <div class="card">
-    <h2>Your score (manual mark)</h2>
-    <div class="summary-grid" id="summary">
-      <div class="stat"><b id="sTotal">–</b>samples</div>
-      <div class="stat"><b id="sPass" style="color:var(--ok)">–</b>PASS (you marked)</div>
-      <div class="stat"><b id="sFail" style="color:var(--bad)">–</b>FAIL (you marked)</div>
-      <div class="stat"><b id="sUnknown" style="color:var(--warn)">–</b>not marked yet</div>
-      <div class="stat"><b id="sNonBmp">–</b>non-BMP (32-bit)</div>
-    </div>
-    <p class="muted legend" style="margin-top:10px;margin-bottom:0">
-      <strong>PASS</strong> = you can see the character ·
-      <strong>FAIL</strong> = empty space / blank / □ box ·
-      Auto column is optional helper only
-    </p>
-    <div class="controls">
-      <button type="button" id="btnMarkAllPass">Mark all PASS</button>
-      <button type="button" id="btnClearMarks">Clear marks</button>
+      <button type="button" class="primary" id="btnRecheck">重新整理</button>
+      <button type="button" id="btnPrint">列印 / 系統 PDF</button>
+      <button type="button" id="btnCopyReport">複製報告</button>
     </div>
   </div>
 
   <div class="card">
-    <h2>How each sample looks (system UI font stack)</h2>
-    <div class="compare">
-      <div class="font-box">
-        <div class="label">Default stack (PingFang / Noto / system)</div>
-        <div id="previewDefault" style="font-size:1.75rem;line-height:1.6;word-break:break-all"></div>
-      </div>
-      <div class="font-box">
-        <div class="label">serif fallback (Songti / Noto Serif / serif)</div>
-        <div id="previewSerif" style="font-size:1.75rem;line-height:1.6;word-break:break-all;
-          font-family: 'Songti TC','Noto Serif CJK HK','Noto Serif TC','STSong','serif';"></div>
-      </div>
+    <h2>你的評分（手動）</h2>
+    <div class="summary-grid">
+      <div class="stat"><b id="sTotal">–</b>可見列</div>
+      <div class="stat"><b id="sPass" style="color:var(--ok)">–</b>PASS</div>
+      <div class="stat"><b id="sFail" style="color:var(--bad)">–</b>FAIL</div>
+      <div class="stat"><b id="sUnknown" style="color:var(--warn)">–</b>未標</div>
+      <div class="stat"><b id="sHkscs">–</b>HKSCS 列</div>
+      <div class="stat"><b id="sNonBmp">–</b>non-BMP</div>
+    </div>
+    <div class="controls no-print">
+      <button type="button" id="btnMarkAllPass">可見列全 PASS</button>
+      <button type="button" id="btnClearMarks">清除評分</button>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <h2>篩選</h2>
+    <div class="filter-bar" id="filters">
+      <button type="button" data-filter="all" class="active-filter">全部</button>
+      <button type="button" data-filter="hkscs">HKSCS</button>
+      <button type="button" data-filter="iso10646">ISO 10646 結構</button>
+      <button type="button" data-filter="bmp">僅 BMP</button>
+      <button type="button" data-filter="nonbmp">僅 non-BMP (32-bit)</button>
+      <button type="button" data-filter="extb">Ext B</button>
+      <button type="button" data-filter="stress">壓力測試</button>
+      <button type="button" data-filter="name">姓名向</button>
     </div>
   </div>
 
   <div class="card">
-    <h2>Character checklist — mark PASS / FAIL with your eyes</h2>
-    <p class="muted">Look at the big character. If you see it → PASS. If empty / blank / □ → FAIL.</p>
+    <h2>字元清單 — 請逐字標 PASS / FAIL</h2>
     <div style="overflow-x:auto">
       <table>
         <thead>
           <tr>
-            <th>Character</th>
-            <th>Info</th>
-            <th>Plane</th>
-            <th>Encoding</th>
-            <th>Your mark</th>
-            <th>Auto helper</th>
+            <th>字</th>
+            <th>標準 / 分組</th>
+            <th>平面</th>
+            <th>編碼</th>
+            <th>你的評分</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
@@ -289,105 +256,104 @@
   </div>
 
   <div class="card no-print">
-    <h2>Paste your own name / rare chars</h2>
-    <p class="muted">Paste production samples (can mix BMP + Extension B). Analysis updates live.</p>
-    <textarea id="customInput" placeholder="例如：陳大文 𠝹 𨋢 𡃁 㗎 …"></textarea>
+    <h2>貼上自訂字元 / 完整 HKSCS 碼位</h2>
+    <p class="muted">
+      可貼中文字，或貼 <span class="mono">U+XXXX</span> / <span class="mono">U+XXXXX</span>（一行一個或空白分隔）。
+      完整 HKSCS 可從 data.gov.hk「香港增補字符集相關資料」匯出後貼上。
+    </p>
+    <textarea id="customInput" placeholder="例：陳 𠝹 𨋢&#10;U+20779 U+282E2 U+20000&#10;或整段姓名…"></textarea>
+    <div class="controls">
+      <button type="button" class="primary" id="btnAnalyzeCustom">分析自訂輸入</button>
+    </div>
     <div id="customResults" style="margin-top:10px"></div>
-  </div>
-
-  <div class="card">
-    <h2>How to read results</h2>
-    <table>
-      <thead>
-        <tr><th>Your marks</th><th>Display compatibility</th><th>Next step</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>All samples <strong>PASS</strong> (including non-BMP / 32-bit)</td>
-          <td>This phone can show these characters in HTML</td>
-          <td>Still test PDF separately (embed fonts). Display pass ≠ PDF pass.</td>
-        </tr>
-        <tr>
-          <td>Common Chinese PASS, some Ext-B / non-BMP <strong>FAIL</strong> (empty)</td>
-          <td>Rare / 32-bit character compatibility still failed</td>
-          <td>Same problem as old backend special-font need — not fully fixed</td>
-        </tr>
-        <tr>
-          <td>BMP PASS, almost all non-BMP FAIL</td>
-          <td>Classic “32-bit Chinese” gap</td>
-          <td>Need Ext-B capable fonts on device / in app</td>
-        </tr>
-        <tr>
-          <td>HTML PASS, but generated PDF empty on another device</td>
-          <td>Display OK, PDF embedding failed</td>
-          <td>Bundle + subset-embed CJK font in PDF engine</td>
-        </tr>
-      </tbody>
-    </table>
   </div>
 
   <div class="card muted">
     <p style="margin:0">
-      Samples include common Traditional Chinese, Cantonese/HKSCS-oriented characters, CJK Extension A (BMP),
-      and CJK Extension B (non-BMP / SIP). Glyphs that historically need Ext-B fonts often appear as □ if coverage is incomplete.
-      Heuristic detection is best-effort and may mis-label on some devices.
+      參考：香港政府 ISO/IEC 10646 +《香港增補字符集》HKSCS；入境處姓名另有中文電碼 CCC。
+      本頁樣本不能代替完整 5,033 字官方表，但覆蓋政府互通所需之主要區塊類型。
     </p>
   </div>
 
   <script>
     /**
-     * Sample set for HK-oriented + plane coverage testing.
-     * "plane": BMP = U+0000..FFFF, SIP = Supplementary Ideographic Plane (Ext B mostly)
+     * ISO/IEC 10646 ≈ Unicode 編碼空間
+     * HKSCS = 香港政府增補字符集（碼位落在 ISO 10646 內）
+     *
+     * tags: hkscs | iso10646 | bmp | nonbmp | extb | stress | name | control
      */
     const SAMPLES = [
-      // --- Control: everyday Traditional Chinese (BMP) ---
-      { ch: "陳", cp: 0x9673, group: "control-BMP", note: "Common surname" },
-      { ch: "李", cp: 0x674E, group: "control-BMP", note: "Common surname" },
-      { ch: "黃", cp: 0x9EC3, group: "control-BMP", note: "Common surname (Trad.)" },
-      { ch: "香港", cp: null, group: "control-BMP", note: "Common place words", multi: true },
+      // ========== ISO 10646 — control / everyday (BMP URO) ==========
+      { ch: "陳", cp: 0x9673, std: "ISO10646", group: "ISO10646-BMP-URO", note: "常用姓 · BMP 基本漢字", tags: ["iso10646", "bmp", "name", "control"] },
+      { ch: "李", cp: 0x674E, std: "ISO10646", group: "ISO10646-BMP-URO", note: "常用姓", tags: ["iso10646", "bmp", "name", "control"] },
+      { ch: "黃", cp: 0x9EC3, std: "ISO10646", group: "ISO10646-BMP-URO", note: "常用姓（繁）", tags: ["iso10646", "bmp", "name", "control"] },
+      { ch: "香", cp: 0x9999, std: "ISO10646", group: "ISO10646-BMP-URO", note: "常用字", tags: ["iso10646", "bmp", "control"] },
+      { ch: "港", cp: 0x6E2F, std: "ISO10646", group: "ISO10646-BMP-URO", note: "常用字", tags: ["iso10646", "bmp", "control"] },
 
-      // --- Cantonese / HK everyday (mostly BMP) ---
-      { ch: "嘅", cp: 0x5605, group: "HK-Cantonese-BMP", note: "Cantonese particle" },
-      { ch: "咗", cp: 0x54D2, group: "HK-Cantonese-BMP", note: "Cantonese aspect" },
-      { ch: "喺", cp: 0x55BA, group: "HK-Cantonese-BMP", note: "Cantonese 'at'" },
-      { ch: "啲", cp: 0x554A, group: "HK-Cantonese-BMP", note: "Cantonese plural/some (approx sample)" },
-      { ch: "冇", cp: 0x5187, group: "HK-Cantonese-BMP", note: "Cantonese 'not have'" },
-      { ch: "㗎", cp: 0x35CE, group: "ExtA-BMP", note: "CJK Ext A; Cantonese particle" },
+      // ========== HKSCS — Cantonese / local (often also in broader fonts) ==========
+      { ch: "嘅", cp: 0x5605, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語助詞 · HKSCS 相關", tags: ["hkscs", "bmp"] },
+      { ch: "咗", cp: 0x54D2, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語體貌", tags: ["hkscs", "bmp"] },
+      { ch: "喺", cp: 0x55BA, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語「在」", tags: ["hkscs", "bmp"] },
+      { ch: "冇", cp: 0x5187, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語「沒有」", tags: ["hkscs", "bmp"] },
+      { ch: "啲", cp: 0x5572, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語量詞／複數", tags: ["hkscs", "bmp"] },
+      { ch: "佢", cp: 0x4F62, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語「他／她」", tags: ["hkscs", "bmp"] },
+      { ch: "喎", cp: 0x558E, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語語氣", tags: ["hkscs", "bmp"] },
+      { ch: "嚟", cp: 0x56DF, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語「來」", tags: ["hkscs", "bmp"] },
+      { ch: "嗰", cp: 0x55F0, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語「那」", tags: ["hkscs", "bmp"] },
+      { ch: "嘢", cp: 0x5622, std: "HKSCS", group: "HKSCS-Cantonese-BMP", note: "粵語「東西」", tags: ["hkscs", "bmp"] },
 
-      // --- BMP rare / Ext A style ---
-      { ch: "㝵", cp: 0x3775, group: "ExtA-BMP", note: "Extension A sample" },
-      { ch: "䶮", cp: 0x4DAE, group: "ExtA-BMP", note: "Extension A (sometimes in names)" },
+      // ========== HKSCS / ISO10646 — Extension A (BMP) ==========
+      { ch: "㗎", cp: 0x35CE, std: "HKSCS", group: "HKSCS-ExtA-BMP", note: "Ext A · 粵語助詞 · 常見於 HKSCS", tags: ["hkscs", "iso10646", "bmp"] },
+      { ch: "㝵", cp: 0x3775, std: "ISO10646", group: "ISO10646-ExtA-BMP", note: "Ext A 樣本", tags: ["iso10646", "bmp"] },
+      { ch: "䶮", cp: 0x4DAE, std: "ISO10646", group: "ISO10646-ExtA-BMP", note: "Ext A · 姓名偶見", tags: ["iso10646", "bmp", "name"] },
+      { ch: "㐀", cp: 0x3400, std: "ISO10646", group: "ISO10646-ExtA-BMP", note: "Ext A 區塊起點 U+3400", tags: ["iso10646", "bmp", "stress"] },
 
-      // --- Non-BMP / "32-bit" CJK Extension B (SIP) ---
-      // These require UTF-16 surrogate pairs.
-      { ch: "𠝹", cp: 0x20779, group: "ExtB-SIP", note: "Ext B; HK Cantonese 'cut' (sit)" },
-      { ch: "𨋢", cp: 0x282E2, group: "ExtB-SIP", note: "Ext B; HK 'lift/elevator'" },
-      { ch: "𡃁", cp: 0x210C1, group: "ExtB-SIP", note: "Ext B; Cantonese slang (young girl)" },
-      { ch: "𠵱", cp: 0x20D71, group: "ExtB-SIP", note: "Ext B sample" },
-      { ch: "𠺝", cp: 0x20E9D, group: "ExtB-SIP", note: "Ext B Cantonese-related" },
-      { ch: "𢭃", cp: 0x22B43, group: "ExtB-SIP", note: "Ext B sample" },
-      { ch: "𤓓", cp: 0x244D3, group: "ExtB-SIP", note: "Ext B sample" },
-      { ch: "𧨾", cp: 0x27A3E, group: "ExtB-SIP", note: "Ext B sample" },
-      { ch: "𨳒", cp: 0x28CD2, group: "ExtB-SIP", note: "Ext B (vulgar Cantonese; coverage test only)" },
-      { ch: "𠱁", cp: 0x20C41, group: "ExtB-SIP", note: "Ext B sample" },
-      { ch: "𥄫", cp: 0x2512B, group: "ExtB-SIP", note: "Ext B sample" },
-      { ch: "𪚥", cp: 0x2A6A5, group: "ExtB-SIP", note: "Ext B; very complex rare glyph stress test" },
+      // ========== HKSCS-2016 horizontal / preferred forms (ISO 10646 code points) ==========
+      { ch: "兑", cp: 0x5151, std: "HKSCS", group: "HKSCS-2016-horizontal", note: "HK 偏好形 · 對比台灣常用「兌」", tags: ["hkscs", "bmp", "name"] },
+      { ch: "兌", cp: 0x514C, std: "ISO10646", group: "ISO10646-variant-compare", note: "常見另一字形 · 對比上一字", tags: ["iso10646", "bmp"] },
+      { ch: "吿", cp: 0x543F, std: "HKSCS", group: "HKSCS-2016-horizontal", note: "HK 相關「告」系橫向增收形", tags: ["hkscs", "bmp"] },
+      { ch: "告", cp: 0x544A, std: "ISO10646", group: "ISO10646-variant-compare", note: "常用「告」對照", tags: ["iso10646", "bmp"] },
+      { ch: "鿐", cp: 0x9FD0, std: "HKSCS", group: "HKSCS-2016", note: "HKSCS-2016 相關映射字", tags: ["hkscs", "bmp"] },
+      { ch: "鱇", cp: 0x9C47, std: "HKSCS", group: "HKSCS-2016", note: "HKSCS-2016 增收相關", tags: ["hkscs", "bmp"] },
 
-      // --- Edge of Ext B / harder coverage ---
-      { ch: "𠀀", cp: 0x20000, group: "ExtB-SIP", note: "First code point of Extension B block" },
-      { ch: "𪛖", cp: 0x2A6D6, group: "ExtB-SIP", note: "Near end of classic Ext B range" },
+      // ========== HKSCS name / Ext-B (non-BMP) — high value for HK ==========
+      { ch: "𠝹", cp: 0x20779, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B · 港粵「切」向 · non-BMP", tags: ["hkscs", "iso10646", "nonbmp", "extb", "name"] },
+      { ch: "𨋢", cp: 0x282E2, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B · 港「𨋢」（lift）", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+      { ch: "𡃁", cp: 0x210C1, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B · 粵語相關", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+      { ch: "𠵱", cp: 0x20D71, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B · HKSCS 向", tags: ["hkscs", "iso10646", "nonbmp", "extb", "name"] },
+      { ch: "𠺝", cp: 0x20E9D, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B · 粵語相關", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+      { ch: "𢭃", cp: 0x22B43, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B · HKSCS 向", tags: ["hkscs", "iso10646", "nonbmp", "extb", "name"] },
+      { ch: "𤓓", cp: 0x244D3, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B 樣本", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+      { ch: "𧨾", cp: 0x27A3E, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B 樣本", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+      { ch: "𠱁", cp: 0x20C41, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B 樣本", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+      { ch: "𥄫", cp: 0x2512B, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B 樣本", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+      { ch: "𨳒", cp: 0x28CD2, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "Ext B（覆蓋測試）", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+      { ch: "𧃰", cp: 0x270F0, std: "HKSCS", group: "HKSCS-ExtB-SIP", note: "HKSCS 映射修訂相關（Ext B）", tags: ["hkscs", "iso10646", "nonbmp", "extb"] },
+
+      // ========== ISO 10646 structure — Ext B stress (not necessarily HKSCS names) ==========
+      { ch: "𠀀", cp: 0x20000, std: "ISO10646", group: "ISO10646-ExtB-stress", note: "Ext B 區塊首 U+20000 · 壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
+      { ch: "𪚥", cp: 0x2A6A5, std: "ISO10646", group: "ISO10646-ExtB-stress", note: "極複雜 Ext B · 壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
+      { ch: "𪛖", cp: 0x2A6D6, std: "ISO10646", group: "ISO10646-ExtB-stress", note: "Ext B 近末端 · 壓力測試", tags: ["iso10646", "nonbmp", "extb", "stress"] },
+
+      // ========== ISO 10646 — later extensions (expect many FAIL) ==========
+      { ch: "𫝀", cp: 0x2B740, std: "ISO10646", group: "ISO10646-ExtD", note: "Ext D 起點附近 · 多數裝置缺字", tags: ["iso10646", "nonbmp", "stress"] },
+      { ch: "𫠠", cp: 0x2B820, std: "ISO10646", group: "ISO10646-ExtE", note: "Ext E 起點附近 · 多數裝置缺字", tags: ["iso10646", "nonbmp", "stress"] },
+      { ch: "𬺰", cp: 0x2CEB0, std: "ISO10646", group: "ISO10646-ExtF", note: "Ext F 起點附近 · 多數裝置缺字", tags: ["iso10646", "nonbmp", "stress"] },
+      { ch: "𰀀", cp: 0x30000, std: "ISO10646", group: "ISO10646-ExtG", note: "Ext G / TIP · 更高平面", tags: ["iso10646", "nonbmp", "stress"] },
     ];
 
-    function codePointOf(ch) {
-      return ch.codePointAt(0);
+    const manualMarks = {};
+    let activeFilter = "all";
+
+    function hexCp(cp) {
+      return "U+" + cp.toString(16).toUpperCase().padStart(cp > 0xFFFF ? 5 : 4, "0");
     }
 
     function planeOf(cp) {
-      if (cp <= 0xFFFF) return { id: "BMP", label: "BMP (16-bit plane)", tag: "bmp" };
-      if (cp <= 0x1FFFF) return { id: "SMP", label: "SMP", tag: "sip" };
-      if (cp <= 0x2FFFF) return { id: "SIP", label: "SIP / Ext-B+ (non-BMP, “32-bit”)", tag: "sip" };
-      if (cp <= 0x3FFFF) return { id: "TIP", label: "TIP (Ext G+)", tag: "tip" };
-      return { id: "OTHER", label: "Other plane", tag: "tip" };
+      if (cp <= 0xFFFF) return { id: "BMP", tag: "bmp", label: "BMP (≤U+FFFF)" };
+      if (cp <= 0x2FFFF) return { id: "SIP", tag: "sip", label: "SIP / Ext-B+ (non-BMP)" };
+      if (cp <= 0x3FFFF) return { id: "TIP", tag: "tip", label: "TIP (Ext G+)" };
+      return { id: "OTHER", tag: "tip", label: "Other plane" };
     }
 
     function utf8Bytes(str) {
@@ -395,172 +361,92 @@
     }
 
     function utf16Units(str) {
-      const units = [];
-      for (let i = 0; i < str.length; i++) units.push(str.charCodeAt(i));
-      return units;
-    }
-
-    function hexCp(cp) {
-      return "U+" + cp.toString(16).toUpperCase().padStart(cp > 0xFFFF ? 5 : 4, "0");
+      const u = [];
+      for (let i = 0; i < str.length; i++) u.push(str.charCodeAt(i));
+      return u;
     }
 
     function formatUnits(units) {
       return units.map(u => "0x" + u.toString(16).toUpperCase().padStart(4, "0")).join(" ");
     }
 
-    /**
-     * Best-effort missing-glyph detection via canvas.
-     * Not perfect on all OEM fonts, but good enough as a smoke test.
-     */
-    function probeGlyph(ch) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 128;
-      canvas.height = 128;
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      const fontSize = 64;
-      const fontsToTry = [
-        'system-ui, -apple-system, "PingFang HK", "PingFang TC", "Noto Sans CJK HK", "Noto Sans HK", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif',
-        'serif'
-      ];
-
-      const results = [];
-      for (const font of fontsToTry) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#000000";
-        ctx.textBaseline = "middle";
-        ctx.textAlign = "center";
-        ctx.font = `${fontSize}px ${font}`;
-        const text = ch;
-        ctx.fillText(text, canvas.width / 2, canvas.height / 2);
-
-        const metrics = ctx.measureText(text);
-        const width = metrics.width;
-
-        // Ink detection
-        const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let ink = 0;
-        for (let i = 0; i < img.length; i += 4) {
-          // non-white pixels
-          if (img[i] < 250 || img[i + 1] < 250 || img[i + 2] < 250) ink++;
-        }
-
-        // Compare with known missing placeholders if measurable
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#000000";
-        ctx.font = `${fontSize}px ${font}`;
-        const boxW = ctx.measureText("\uFFFD").width; // replacement char
-        const tofuW = ctx.measureText("\u25A1").width; // white square often used as empty
-
-        let status = "unknown";
-        // Extremely narrow or zero-ish width often means missing
-        if (width < fontSize * 0.08) status = "fail";
-        // No ink drawn
-        else if (ink < 30) status = "fail";
-        // Very little ink relative to a normal CJK cell
-        else if (ink < 120) status = "unknown";
-        else status = "pass";
-
-        // If width matches replacement-ish and ink is box-like, mark fail/unknown
-        if (status === "pass" && Math.abs(width - boxW) < 0.5 && ink < 400) {
-          status = "unknown";
-        }
-
-        results.push({ font, width, ink, status, boxW, tofuW });
-      }
-
-      // Prefer system-ui result
-      const primary = results[0];
-      // If system fails but serif passes, still uncertain/pass-with-fallback
-      if (primary.status === "fail" && results[1] && results[1].status === "pass") {
-        return { status: "pass", detail: "fallback-serif", probes: results };
-      }
-      return { status: primary.status, detail: primary.status, probes: results };
-    }
-
-    function statusTag(status) {
-      if (status === "pass") return '<span class="tag pass">auto: looks drawn</span>';
-      if (status === "fail") return '<span class="tag fail">auto: empty?</span>';
-      return '<span class="tag unknown">auto: unsure</span>';
-    }
-
-    function planeTag(plane) {
-      return `<span class="tag ${plane.tag}">${plane.id}</span>`;
-    }
-
-    function analyzeString(str) {
-      const chars = [];
-      for (const ch of str) {
-        // skip spaces and simple punctuation for listing, but keep CJK
-        if (ch.trim() === "") continue;
-        const cp = codePointOf(ch);
-        chars.push({ ch, cp });
-      }
-      return chars;
-    }
-
-    /** Manual marks: key = sample index, value = "pass" | "fail" */
-    const manualMarks = {};
-
-    function updateManualSummary() {
-      let pass = 0, fail = 0, unmarked = 0, nonBmp = 0;
-      SAMPLES.forEach((sample, idx) => {
-        const text = sample.ch;
-        const cps = sample.multi
-          ? [...text].map(codePointOf)
-          : [sample.cp != null ? sample.cp : codePointOf(text)];
-        if (cps.some(cp => cp > 0xFFFF)) nonBmp++;
-        const m = manualMarks[idx];
-        if (m === "pass") pass++;
-        else if (m === "fail") fail++;
-        else unmarked++;
-      });
-      document.getElementById("sTotal").textContent = String(SAMPLES.length);
-      document.getElementById("sPass").textContent = String(pass);
-      document.getElementById("sFail").textContent = String(fail);
-      document.getElementById("sUnknown").textContent = String(unmarked);
-      document.getElementById("sNonBmp").textContent = String(nonBmp);
-      window.__lastReport = {
-        when: new Date().toISOString(),
-        ua: navigator.userAgent,
-        pass, fail, unmarked, nonBmp, total: SAMPLES.length,
-        marks: { ...manualMarks }
-      };
+    function matchFilter(sample, filter) {
+      if (filter === "all") return true;
+      if (filter === "hkscs") return sample.tags.includes("hkscs");
+      if (filter === "iso10646") return sample.tags.includes("iso10646") || sample.std === "ISO10646";
+      if (filter === "bmp") return sample.cp <= 0xFFFF;
+      if (filter === "nonbmp") return sample.cp > 0xFFFF;
+      if (filter === "extb") return sample.tags.includes("extb");
+      if (filter === "stress") return sample.tags.includes("stress");
+      if (filter === "name") return sample.tags.includes("name");
+      return true;
     }
 
     function setMark(idx, value) {
-      manualMarks[idx] = value;
+      if (value === "pass" || value === "fail") manualMarks[idx] = value;
+      else delete manualMarks[idx];
+
       const passBtn = document.querySelector(`[data-mark-pass="${idx}"]`);
       const failBtn = document.querySelector(`[data-mark-fail="${idx}"]`);
       const label = document.querySelector(`[data-mark-label="${idx}"]`);
-      if (passBtn && failBtn && label) {
-        passBtn.style.outline = value === "pass" ? "2px solid var(--ok)" : "none";
-        failBtn.style.outline = value === "fail" ? "2px solid var(--bad)" : "none";
-        passBtn.style.background = value === "pass" ? "#e6f4ea" : "#fff";
-        failBtn.style.background = value === "fail" ? "#fdecee" : "#fff";
-        if (value === "pass") {
-          label.innerHTML = '<span class="tag pass">PASS — character shown</span>';
-        } else if (value === "fail") {
-          label.innerHTML = '<span class="tag fail">FAIL — empty / incompatible</span>';
-        } else {
-          label.innerHTML = '<span class="tag unknown">not marked</span>';
-        }
+      if (!passBtn || !failBtn || !label) return;
+
+      passBtn.style.outline = value === "pass" ? "2px solid var(--ok)" : "none";
+      failBtn.style.outline = value === "fail" ? "2px solid var(--bad)" : "none";
+      passBtn.style.background = value === "pass" ? "#e6f4ea" : "#fff";
+      failBtn.style.background = value === "fail" ? "#fdecee" : "#fff";
+
+      if (value === "pass") label.innerHTML = '<span class="tag pass">PASS · 見到字</span>';
+      else if (value === "fail") label.innerHTML = '<span class="tag fail">FAIL · 空白</span>';
+      else label.innerHTML = '<span class="tag unknown">未標</span>';
+
+      updateSummary();
+    }
+
+    function visibleIndices() {
+      return SAMPLES.map((s, i) => ({ s, i })).filter(({ s }) => matchFilter(s, activeFilter)).map(({ i }) => i);
+    }
+
+    function updateSummary() {
+      const vis = visibleIndices();
+      let pass = 0, fail = 0, unmarked = 0, hkscs = 0, nonBmp = 0;
+      for (const i of vis) {
+        const s = SAMPLES[i];
+        if (s.tags.includes("hkscs")) hkscs++;
+        if (s.cp > 0xFFFF) nonBmp++;
+        const m = manualMarks[i];
+        if (m === "pass") pass++;
+        else if (m === "fail") fail++;
+        else unmarked++;
       }
-      updateManualSummary();
+      document.getElementById("sTotal").textContent = String(vis.length);
+      document.getElementById("sPass").textContent = String(pass);
+      document.getElementById("sFail").textContent = String(fail);
+      document.getElementById("sUnknown").textContent = String(unmarked);
+      document.getElementById("sHkscs").textContent = String(hkscs);
+      document.getElementById("sNonBmp").textContent = String(nonBmp);
+      window.__lastReport = { pass, fail, unmarked, hkscs, nonBmp, total: vis.length, filter: activeFilter };
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll("#filters [data-filter]").forEach(btn => {
+        btn.classList.toggle("active-filter", btn.getAttribute("data-filter") === filter);
+      });
+      document.querySelectorAll("#rows tr[data-idx]").forEach(tr => {
+        const idx = Number(tr.getAttribute("data-idx"));
+        const show = matchFilter(SAMPLES[idx], filter);
+        tr.classList.toggle("hidden-row", !show);
+      });
+      updateSummary();
     }
 
     function renderEnv() {
-      const el = document.getElementById("env");
-      el.textContent = [
+      document.getElementById("env").textContent = [
         navigator.userAgent,
         `lang=${navigator.language}`,
         `languages=${(navigator.languages || []).join(",")}`,
-        `platform=${navigator.platform || "?"}`,
-        `devicePixelRatio=${window.devicePixelRatio}`,
-        `screen=${screen.width}x${screen.height}`,
+        `screen=${screen.width}x${screen.height} dpr=${window.devicePixelRatio}`,
         `time=${new Date().toISOString()}`
       ].join("\n");
     }
@@ -568,73 +454,44 @@
     function renderSamples() {
       const tbody = document.getElementById("rows");
       tbody.innerHTML = "";
-      const allGlyphs = [];
-
       SAMPLES.forEach((sample, idx) => {
-        const text = sample.ch;
-        allGlyphs.push(text);
-
-        // multi-char rows
-        const cps = sample.multi
-          ? [...text].map(codePointOf)
-          : [sample.cp != null ? sample.cp : codePointOf(text)];
-
-        const planes = cps.map(planeOf);
-
-        // probe first char only for multi
-        const probeCh = [...text][0];
-        const probe = probeGlyph(probeCh);
-        if (sample.multi) {
-          // if multi, probe each
-          let worst = "pass";
-          for (const c of text) {
-            if (c.trim() === "") continue;
-            const p = probeGlyph(c).status;
-            if (p === "fail") worst = "fail";
-            else if (p === "unknown" && worst === "pass") worst = "unknown";
-          }
-          probe.status = worst;
-        }
-
-        const encBits = cps.map(cp => {
-          const s = String.fromCodePoint(cp);
-          const u8 = utf8Bytes(s);
-          const u16 = utf16Units(s);
-          return {
-            cp,
-            hex: hexCp(cp),
-            u8: [...u8].map(b => b.toString(16).padStart(2, "0")).join(" "),
-            u16: formatUnits(u16),
-            u16count: u16.length,
-            u8count: u8.length
-          };
-        });
+        const cp = sample.cp;
+        const plane = planeOf(cp);
+        const s = String.fromCodePoint(cp);
+        const u8 = [...utf8Bytes(s)].map(b => b.toString(16).padStart(2, "0")).join(" ");
+        const u16 = formatUnits(utf16Units(s));
+        const stdTag = sample.std === "HKSCS"
+          ? '<span class="tag hkscs">HKSCS</span>'
+          : '<span class="tag iso">ISO10646</span>';
+        const extra = sample.tags.includes("stress") ? '<span class="tag stress">stress</span>' : "";
+        const nameTag = sample.tags.includes("name") ? '<span class="tag hkscs">name</span>' : "";
+        const nonBmp = cp > 0xFFFF ? '<div class="row-meta"><strong>non-BMP / 32-bit</strong></div>' : "";
 
         const tr = document.createElement("tr");
+        tr.setAttribute("data-idx", String(idx));
         tr.innerHTML = `
-          <td><span class="glyph lg" data-ch="">${text}</span></td>
+          <td><span class="glyph">${sample.ch}</span></td>
           <td>
+            ${stdTag}${extra}${nameTag}
             <div><strong>${sample.group}</strong></div>
-            <div class="row-meta">${sample.note || ""}</div>
+            <div class="row-meta">${sample.note}</div>
           </td>
           <td>
-            ${planes.map(p => planeTag(p) + " " + p.label).join("<br>")}
-            ${cps.some(cp => cp > 0xFFFF) ? '<div class="row-meta"><strong>non-BMP / 32-bit</strong></div>' : ""}
+            <span class="tag ${plane.tag}">${plane.id}</span>
+            <div class="row-meta">${plane.label}</div>
+            ${nonBmp}
           </td>
           <td class="mono row-meta">
-            ${encBits.map(e =>
-              `${e.hex}<br>UTF-8(${e.u8count}): ${e.u8}<br>UTF-16 units(${e.u16count}): ${e.u16}`
-            ).join("<hr style='border:none;border-top:1px solid #eee;margin:6px 0'>")}
+            ${hexCp(cp)}<br>
+            UTF-8: ${u8}<br>
+            UTF-16: ${u16}
           </td>
           <td>
-            <div data-mark-label="${idx}" style="margin-bottom:6px"><span class="tag unknown">not marked</span></div>
+            <div data-mark-label="${idx}" style="margin-bottom:6px"><span class="tag unknown">未標</span></div>
             <div class="controls" style="margin-top:0">
-              <button type="button" data-mark-pass="${idx}">PASS<br><span style="font-weight:500;font-size:0.75rem">I can see it</span></button>
-              <button type="button" data-mark-fail="${idx}">FAIL<br><span style="font-weight:500;font-size:0.75rem">empty / blank</span></button>
+              <button type="button" data-mark-pass="${idx}">PASS<br><span style="font-weight:500;font-size:0.72rem">見到字</span></button>
+              <button type="button" data-mark-fail="${idx}">FAIL<br><span style="font-weight:500;font-size:0.72rem">空白</span></button>
             </div>
-          </td>
-          <td>${statusTag(probe.status)}
-            <div class="row-meta">helper only</div>
           </td>
         `;
         tbody.appendChild(tr);
@@ -647,116 +504,126 @@
         btn.addEventListener("click", () => setMark(Number(btn.getAttribute("data-mark-fail")), "fail"));
       });
 
-      // restore marks if any
       Object.keys(manualMarks).forEach(k => setMark(Number(k), manualMarks[k]));
+      applyFilter(activeFilter);
+    }
 
-      document.getElementById("previewDefault").textContent = allGlyphs.join(" ");
-      document.getElementById("previewSerif").textContent = allGlyphs.join(" ");
-      updateManualSummary();
+    function parseCustomInput(raw) {
+      const out = [];
+      const seen = new Set();
+      // U+ code points
+      const re = /U\+([0-9A-Fa-f]{4,6})/g;
+      let m;
+      while ((m = re.exec(raw)) !== null) {
+        const cp = parseInt(m[1], 16);
+        if (!seen.has(cp)) {
+          seen.add(cp);
+          try { out.push({ ch: String.fromCodePoint(cp), cp }); } catch (e) { /* skip */ }
+        }
+      }
+      // bare hex 20000-style tokens
+      raw.split(/[\s,;]+/).forEach(tok => {
+        if (/^[0-9A-Fa-f]{4,6}$/.test(tok) && !/^0+$/.test(tok)) {
+          const cp = parseInt(tok, 16);
+          if (cp >= 0x80 && !seen.has(cp)) {
+            seen.add(cp);
+            try { out.push({ ch: String.fromCodePoint(cp), cp }); } catch (e) { /* skip */ }
+          }
+        }
+      });
+      // remaining characters (strip U+ tokens first for pure char walk)
+      const stripped = raw.replace(/U\+[0-9A-Fa-f]{4,6}/g, " ");
+      for (const ch of stripped) {
+        if (!ch.trim()) continue;
+        const cp = ch.codePointAt(0);
+        if (cp < 0x80 && ch !== "€") continue; // skip ascii noise
+        if (!seen.has(cp)) {
+          seen.add(cp);
+          out.push({ ch, cp });
+        }
+      }
+      return out;
     }
 
     function renderCustom() {
       const raw = document.getElementById("customInput").value;
       const box = document.getElementById("customResults");
-      if (!raw.trim()) {
-        box.innerHTML = '<p class="muted">No custom input yet.</p>';
-        return;
-      }
-      const chars = analyzeString(raw);
+      const chars = parseCustomInput(raw);
       if (!chars.length) {
-        box.innerHTML = '<p class="muted">No characters detected.</p>';
+        box.innerHTML = '<p class="muted">尚未偵測到字元。可貼中文或 U+XXXX。</p>';
         return;
       }
-      let html = '<div style="overflow-x:auto"><table><thead><tr><th>Glyph</th><th>Code</th><th>Plane</th><th>UTF-8 / UTF-16</th><th>Heuristic</th></tr></thead><tbody>';
+      let html = `<p class="muted">共 <strong>${chars.length}</strong> 字 · non-BMP：<strong>${chars.filter(c => c.cp > 0xFFFF).length}</strong></p>`;
+      html += '<div style="overflow-x:auto"><table><thead><tr><th>字</th><th>碼位</th><th>平面</th><th>UTF-8 / UTF-16</th><th>目視</th></tr></thead><tbody>';
       for (const { ch, cp } of chars) {
         const plane = planeOf(cp);
         const s = String.fromCodePoint(cp);
         const u8 = [...utf8Bytes(s)].map(b => b.toString(16).padStart(2, "0")).join(" ");
         const u16 = formatUnits(utf16Units(s));
-        const probe = probeGlyph(ch);
         html += `<tr>
           <td><span class="glyph">${ch}</span></td>
           <td class="mono">${hexCp(cp)}</td>
-          <td>${planeTag(plane)} ${plane.label}${cp > 0xFFFF ? ' · non-BMP' : ''}</td>
+          <td><span class="tag ${plane.tag}">${plane.id}</span> ${plane.label}</td>
           <td class="mono row-meta">UTF-8: ${u8}<br>UTF-16: ${u16}</td>
-          <td>${statusTag(probe.status)}</td>
+          <td class="row-meta">請肉眼判斷 PASS/FAIL</td>
         </tr>`;
       }
       html += "</tbody></table></div>";
-      const nonBmpCount = chars.filter(c => c.cp > 0xFFFF).length;
-      html = `<p class="muted">Detected <strong>${chars.length}</strong> char(s), <strong>${nonBmpCount}</strong> non-BMP (“32-bit”).</p>` + html;
       box.innerHTML = html;
     }
 
     function copyReport() {
       const lines = [];
-      lines.push("HK Rare Chinese Mobile HTML Display Compatibility Report");
-      lines.push("Rule: PASS = character visible; FAIL = empty space / blank / tofu box");
+      lines.push("HKSCS + ISO/IEC 10646 Mobile Font Test Report");
+      lines.push("Rule: PASS = visible glyph; FAIL = empty/blank/tofu");
+      lines.push("Note: ISO646 ≠ ISO 10646; this test uses ISO/IEC 10646 + HKSCS");
       lines.push("Time: " + new Date().toISOString());
       lines.push("UA: " + navigator.userAgent);
-      lines.push("");
+      lines.push("Filter: " + activeFilter);
       if (window.__lastReport) {
         const r = window.__lastReport;
-        lines.push(`Summary (manual): total=${r.total} PASS=${r.pass} FAIL=${r.fail} unmarked=${r.unmarked} nonBmpSamples=${r.nonBmp}`);
+        lines.push(`Summary(visible): total=${r.total} PASS=${r.pass} FAIL=${r.fail} unmarked=${r.unmarked} HKSCS_cols=${r.hkscs} nonBMP=${r.nonBmp}`);
       }
       lines.push("");
-      lines.push("Samples:");
-      SAMPLES.forEach((sample, idx) => {
-        const text = sample.ch;
-        const cps = sample.multi ? [...text].map(codePointOf) : [sample.cp != null ? sample.cp : codePointOf(text)];
-        const mark = manualMarks[idx] || "unmarked";
-        const auto = probeGlyph([...text][0]).status;
-        lines.push(`- ${text} | ${cps.map(hexCp).join(",")} | ${cps.some(c => c > 0xFFFF) ? "non-BMP" : "BMP"} | manual=${mark.toUpperCase()} | auto=${auto} | ${sample.group} | ${sample.note || ""}`);
+      lines.push("Built-in samples:");
+      SAMPLES.forEach((s, idx) => {
+        if (!matchFilter(s, activeFilter)) return;
+        const mark = (manualMarks[idx] || "unmarked").toUpperCase();
+        lines.push(`- ${s.ch} | ${hexCp(s.cp)} | ${s.std} | ${s.group} | ${s.cp > 0xFFFF ? "non-BMP" : "BMP"} | ${mark} | ${s.note}`);
       });
       const custom = document.getElementById("customInput").value.trim();
       if (custom) {
         lines.push("");
-        lines.push("Custom input: " + custom);
-        for (const { ch, cp } of analyzeString(custom)) {
-          lines.push(`- ${ch} | ${hexCp(cp)} | ${cp > 0xFFFF ? "non-BMP" : "BMP"} | (mark manually on device) | auto=${probeGlyph(ch).status}`);
+        lines.push("Custom input: " + custom.replace(/\n/g, " | "));
+        for (const { ch, cp } of parseCustomInput(custom)) {
+          lines.push(`- ${ch} | ${hexCp(cp)} | ${cp > 0xFFFF ? "non-BMP" : "BMP"}`);
         }
       }
       const text = lines.join("\n");
-      navigator.clipboard.writeText(text).then(() => {
-        alert("Report copied to clipboard.");
-      }).catch(() => {
-        prompt("Copy report manually:", text);
-      });
+      navigator.clipboard.writeText(text).then(() => alert("報告已複製")).catch(() => prompt("手動複製：", text));
     }
 
     document.getElementById("btnRecheck").addEventListener("click", () => {
+      renderEnv();
       renderSamples();
-      renderCustom();
     });
     document.getElementById("btnPrint").addEventListener("click", () => window.print());
     document.getElementById("btnCopyReport").addEventListener("click", copyReport);
-    document.getElementById("customInput").addEventListener("input", renderCustom);
+    document.getElementById("btnAnalyzeCustom").addEventListener("click", renderCustom);
     document.getElementById("btnMarkAllPass").addEventListener("click", () => {
-      SAMPLES.forEach((_, idx) => setMark(idx, "pass"));
+      visibleIndices().forEach(i => setMark(i, "pass"));
     });
     document.getElementById("btnClearMarks").addEventListener("click", () => {
       Object.keys(manualMarks).forEach(k => delete manualMarks[k]);
       SAMPLES.forEach((_, idx) => setMark(idx, null));
-      // setMark with null: fix setMark to handle clear
-      SAMPLES.forEach((_, idx) => {
-        delete manualMarks[idx];
-        const passBtn = document.querySelector(`[data-mark-pass="${idx}"]`);
-        const failBtn = document.querySelector(`[data-mark-fail="${idx}"]`);
-        const label = document.querySelector(`[data-mark-label="${idx}"]`);
-        if (passBtn && failBtn && label) {
-          passBtn.style.outline = "none";
-          failBtn.style.outline = "none";
-          passBtn.style.background = "#fff";
-          failBtn.style.background = "#fff";
-          label.innerHTML = '<span class="tag unknown">not marked</span>';
-        }
-      });
-      updateManualSummary();
+      updateSummary();
+    });
+    document.querySelectorAll("#filters [data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.getAttribute("data-filter")));
     });
 
     renderEnv();
     renderSamples();
-    renderCustom();
   </script>
 </body>
 </html>

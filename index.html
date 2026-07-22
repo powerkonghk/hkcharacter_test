@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HK Rare Chinese + 32-bit (Non-BMP) Mobile Font Test</title>
+  <style>
+    :root {
+      --ok: #0a7a32;
+      --warn: #b36b00;
+      --bad: #b00020;
+      --bg: #f6f7f9;
+      --card: #fff;
+      --text: #1a1a1a;
+      --muted: #5c6570;
+      --border: #d8dee6;
+      --accent: #0b57d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang HK", "PingFang TC",
+        "Noto Sans CJK HK", "Noto Sans HK", "Hiragino Sans CNS", "Microsoft JhengHei",
+        "Source Han Sans HC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      padding-bottom: 48px;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; }
+    h2 { font-size: 1.05rem; margin: 0 0 10px; }
+    p { margin: 0 0 10px; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .banner {
+      border-left: 4px solid var(--warn);
+      background: #fff8e8;
+    }
+    .banner.ok-ish { border-left-color: var(--accent); background: #eef4ff; }
+    .banner.bad { border-left-color: var(--bad); background: #fdecee; }
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    .glyph {
+      font-size: 2rem;
+      line-height: 1.2;
+      min-width: 2.4rem;
+      display: inline-block;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      background: #fafbfc;
+    }
+    .glyph.lg { font-size: 2.6rem; padding: 8px 12px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 4px;
+      margin-bottom: 2px;
+    }
+    .tag.bmp { background: #e6f4ea; color: var(--ok); }
+    .tag.sip { background: #e8f0fe; color: var(--accent); }
+    .tag.tip { background: #f3e8fd; color: #6a1b9a; }
+    .tag.pass { background: #e6f4ea; color: var(--ok); }
+    .tag.fail { background: #fdecee; color: var(--bad); }
+    .tag.unknown { background: #fff3e0; color: var(--warn); }
+    .tag.hk { background: #e0f2f1; color: #00695c; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    button, .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button:active { transform: scale(0.98); }
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font: inherit;
+      font-size: 1.25rem;
+      resize: vertical;
+    }
+    .row-meta { font-size: 0.8rem; color: var(--muted); }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+    }
+    .stat {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat b { display: block; font-size: 1.4rem; }
+    .legend span { margin-right: 10px; white-space: nowrap; }
+    #env { font-size: 0.85rem; word-break: break-all; }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .compare { grid-template-columns: 1fr; }
+      th:nth-child(4), td:nth-child(4) { display: none; }
+    }
+    .font-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fafbfc;
+    }
+    .font-box .label { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .print-only { display: none; }
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .print-only { display: block; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <h1>HK Rare Chinese Character Test (Mobile HTML)</h1>
+  <p class="muted">
+    UTF-8 page · includes BMP (≤ U+FFFF) and non-BMP / “32-bit” CJK (U+10000+, Extension B+) ·
+    open on iPhone Safari / Android Chrome
+  </p>
+
+  <div class="card banner ok-ish">
+    <h2>Your pass / fail rule (display compatibility)</h2>
+    <table>
+      <thead>
+        <tr><th>What you see</th><th>Result</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Real Chinese character is visible</strong> (strokes shown)</td>
+          <td><span class="tag pass">PASS</span></td>
+          <td>This phone can display that character (font compatibility OK for on-screen HTML)</td>
+        </tr>
+        <tr>
+          <td><strong>Empty space</strong>, blank cell, nothing drawn</td>
+          <td><span class="tag fail">FAIL</span></td>
+          <td>Character compatibility failed on this device</td>
+        </tr>
+        <tr>
+          <td>Empty box / tofu <span class="glyph" style="font-size:1.2rem;padding:0 6px">□</span> / question mark / dotted box</td>
+          <td><span class="tag fail">FAIL</span></td>
+          <td>Also treat as failed (missing glyph placeholder)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin:10px 0 0">
+      Mark each row yourself with the buttons below (your eyes are the source of truth).
+      Auto heuristic is only a helper and may be wrong.
+    </p>
+  </div>
+
+  <div class="card banner">
+    <h2>Scope of this test</h2>
+    <p style="margin-bottom:0">
+      This page only tests <strong>mobile HTML / browser display</strong>.
+      PASS here = device can show the character.
+      It does <strong>not</strong> automatically prove portable PDF embedding is fixed — test PDF separately later.
+    </p>
+  </div>
+
+  <div class="card banner ok-ish">
+    <h2>What “32-bit Chinese character” means here</h2>
+    <p>
+      People often say “32-bit Chinese” for characters <strong>outside the Basic Multilingual Plane (BMP)</strong>:
+    </p>
+    <ul>
+      <li><strong>BMP</strong>: U+0000–U+FFFF (common CJK + Extension A) — one UTF-16 code unit</li>
+      <li><strong>Non-BMP / SIP</strong>: U+10000+ (Extension B, C, D…) — needs a <strong>UTF-16 surrogate pair</strong> (two 16-bit units), one UTF-32 code point, usually <strong>4 UTF-8 bytes</strong></li>
+    </ul>
+    <p class="muted" style="margin-bottom:0">
+      Many old systems and some naive PDF/string APIs break on surrogate pairs even when “normal Chinese” works.
+      This page explicitly tests those.
+    </p>
+  </div>
+
+  <div class="card no-print">
+    <h2>Device / browser</h2>
+    <div id="env" class="mono"></div>
+    <div class="controls">
+      <button type="button" class="primary" id="btnRecheck">Re-run glyph checks</button>
+      <button type="button" id="btnPrint">Print / Save as PDF (system)</button>
+      <button type="button" id="btnCopyReport">Copy text report</button>
+    </div>
+    <p class="muted" style="margin-top:10px;margin-bottom:0">
+      “Save as PDF” from the browser still uses system fonts and is <strong>not</strong> the same as your app’s PDF engine.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Your score (manual mark)</h2>
+    <div class="summary-grid" id="summary">
+      <div class="stat"><b id="sTotal">–</b>samples</div>
+      <div class="stat"><b id="sPass" style="color:var(--ok)">–</b>PASS (you marked)</div>
+      <div class="stat"><b id="sFail" style="color:var(--bad)">–</b>FAIL (you marked)</div>
+      <div class="stat"><b id="sUnknown" style="color:var(--warn)">–</b>not marked yet</div>
+      <div class="stat"><b id="sNonBmp">–</b>non-BMP (32-bit)</div>
+    </div>
+    <p class="muted legend" style="margin-top:10px;margin-bottom:0">
+      <strong>PASS</strong> = you can see the character ·
+      <strong>FAIL</strong> = empty space / blank / □ box ·
+      Auto column is optional helper only
+    </p>
+    <div class="controls">
+      <button type="button" id="btnMarkAllPass">Mark all PASS</button>
+      <button type="button" id="btnClearMarks">Clear marks</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How each sample looks (system UI font stack)</h2>
+    <div class="compare">
+      <div class="font-box">
+        <div class="label">Default stack (PingFang / Noto / system)</div>
+        <div id="previewDefault" style="font-size:1.75rem;line-height:1.6;word-break:break-all"></div>
+      </div>
+      <div class="font-box">
+        <div class="label">serif fallback (Songti / Noto Serif / serif)</div>
+        <div id="previewSerif" style="font-size:1.75rem;line-height:1.6;word-break:break-all;
+          font-family: 'Songti TC','Noto Serif CJK HK','Noto Serif TC','STSong','serif';"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Character checklist — mark PASS / FAIL with your eyes</h2>
+    <p class="muted">Look at the big character. If you see it → PASS. If empty / blank / □ → FAIL.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Character</th>
+            <th>Info</th>
+            <th>Plane</th>
+            <th>Encoding</th>
+            <th>Your mark</th>
+            <th>Auto helper</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <h2>Paste your own name / rare chars</h2>
+    <p class="muted">Paste production samples (can mix BMP + Extension B). Analysis updates live.</p>
+    <textarea id="customInput" placeholder="例如：陳大文 𠝹 𨋢 𡃁 㗎 …"></textarea>
+    <div id="customResults" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h2>How to read results</h2>
+    <table>
+      <thead>
+        <tr><th>Your marks</th><th>Display compatibility</th><th>Next step</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>All samples <strong>PASS</strong> (including non-BMP / 32-bit)</td>
+          <td>This phone can show these characters in HTML</td>
+          <td>Still test PDF separately (embed fonts). Display pass ≠ PDF pass.</td>
+        </tr>
+        <tr>
+          <td>Common Chinese PASS, some Ext-B / non-BMP <strong>FAIL</strong> (empty)</td>
+          <td>Rare / 32-bit character compatibility still failed</td>
+          <td>Same problem as old backend special-font need — not fully fixed</td>
+        </tr>
+        <tr>
+          <td>BMP PASS, almost all non-BMP FAIL</td>
+          <td>Classic “32-bit Chinese” gap</td>
+          <td>Need Ext-B capable fonts on device / in app</td>
+        </tr>
+        <tr>
+          <td>HTML PASS, but generated PDF empty on another device</td>
+          <td>Display OK, PDF embedding failed</td>
+          <td>Bundle + subset-embed CJK font in PDF engine</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card muted">
+    <p style="margin:0">
+      Samples include common Traditional Chinese, Cantonese/HKSCS-oriented characters, CJK Extension A (BMP),
+      and CJK Extension B (non-BMP / SIP). Glyphs that historically need Ext-B fonts often appear as □ if coverage is incomplete.
+      Heuristic detection is best-effort and may mis-label on some devices.
+    </p>
+  </div>
+
+  <script>
+    /**
+     * Sample set for HK-oriented + plane coverage testing.
+     * "plane": BMP = U+0000..FFFF, SIP = Supplementary Ideographic Plane (Ext B mostly)
+     */
+    const SAMPLES = [
+      // --- Control: everyday Traditional Chinese (BMP) ---
+      { ch: "陳", cp: 0x9673, group: "control-BMP", note: "Common surname" },
+      { ch: "李", cp: 0x674E, group: "control-BMP", note: "Common surname" },
+      { ch: "黃", cp: 0x9EC3, group: "control-BMP", note: "Common surname (Trad.)" },
+      { ch: "香港", cp: null, group: "control-BMP", note: "Common place words", multi: true },
+
+      // --- Cantonese / HK everyday (mostly BMP) ---
+      { ch: "嘅", cp: 0x5605, group: "HK-Cantonese-BMP", note: "Cantonese particle" },
+      { ch: "咗", cp: 0x54D2, group: "HK-Cantonese-BMP", note: "Cantonese aspect" },
+      { ch: "喺", cp: 0x55BA, group: "HK-Cantonese-BMP", note: "Cantonese 'at'" },
+      { ch: "啲", cp: 0x554A, group: "HK-Cantonese-BMP", note: "Cantonese plural/some (approx sample)" },
+      { ch: "冇", cp: 0x5187, group: "HK-Cantonese-BMP", note: "Cantonese 'not have'" },
+      { ch: "㗎", cp: 0x35CE, group: "ExtA-BMP", note: "CJK Ext A; Cantonese particle" },
+
+      // --- BMP rare / Ext A style ---
+      { ch: "㝵", cp: 0x3775, group: "ExtA-BMP", note: "Extension A sample" },
+      { ch: "䶮", cp: 0x4DAE, group: "ExtA-BMP", note: "Extension A (sometimes in names)" },
+
+      // --- Non-BMP / "32-bit" CJK Extension B (SIP) ---
+      // These require UTF-16 surrogate pairs.
+      { ch: "𠝹", cp: 0x20779, group: "ExtB-SIP", note: "Ext B; HK Cantonese 'cut' (sit)" },
+      { ch: "𨋢", cp: 0x282E2, group: "ExtB-SIP", note: "Ext B; HK 'lift/elevator'" },
+      { ch: "𡃁", cp: 0x210C1, group: "ExtB-SIP", note: "Ext B; Cantonese slang (young girl)" },
+      { ch: "𠵱", cp: 0x20D71, group: "ExtB-SIP", note: "Ext B sample" },
+      { ch: "𠺝", cp: 0x20E9D, group: "ExtB-SIP", note: "Ext B Cantonese-related" },
+      { ch: "𢭃", cp: 0x22B43, group: "ExtB-SIP", note: "Ext B sample" },
+      { ch: "𤓓", cp: 0x244D3, group: "ExtB-SIP", note: "Ext B sample" },
+      { ch: "𧨾", cp: 0x27A3E, group: "ExtB-SIP", note: "Ext B sample" },
+      { ch: "𨳒", cp: 0x28CD2, group: "ExtB-SIP", note: "Ext B (vulgar Cantonese; coverage test only)" },
+      { ch: "𠱁", cp: 0x20C41, group: "ExtB-SIP", note: "Ext B sample" },
+      { ch: "𥄫", cp: 0x2512B, group: "ExtB-SIP", note: "Ext B sample" },
+      { ch: "𪚥", cp: 0x2A6A5, group: "ExtB-SIP", note: "Ext B; very complex rare glyph stress test" },
+
+      // --- Edge of Ext B / harder coverage ---
+      { ch: "𠀀", cp: 0x20000, group: "ExtB-SIP", note: "First code point of Extension B block" },
+      { ch: "𪛖", cp: 0x2A6D6, group: "ExtB-SIP", note: "Near end of classic Ext B range" },
+    ];
+
+    function codePointOf(ch) {
+      return ch.codePointAt(0);
+    }
+
+    function planeOf(cp) {
+      if (cp <= 0xFFFF) return { id: "BMP", label: "BMP (16-bit plane)", tag: "bmp" };
+      if (cp <= 0x1FFFF) return { id: "SMP", label: "SMP", tag: "sip" };
+      if (cp <= 0x2FFFF) return { id: "SIP", label: "SIP / Ext-B+ (non-BMP, “32-bit”)", tag: "sip" };
+      if (cp <= 0x3FFFF) return { id: "TIP", label: "TIP (Ext G+)", tag: "tip" };
+      return { id: "OTHER", label: "Other plane", tag: "tip" };
+    }
+
+    function utf8Bytes(str) {
+      return new TextEncoder().encode(str);
+    }
+
+    function utf16Units(str) {
+      const units = [];
+      for (let i = 0; i < str.length; i++) units.push(str.charCodeAt(i));
+      return units;
+    }
+
+    function hexCp(cp) {
+      return "U+" + cp.toString(16).toUpperCase().padStart(cp > 0xFFFF ? 5 : 4, "0");
+    }
+
+    function formatUnits(units) {
+      return units.map(u => "0x" + u.toString(16).toUpperCase().padStart(4, "0")).join(" ");
+    }
+
+    /**
+     * Best-effort missing-glyph detection via canvas.
+     * Not perfect on all OEM fonts, but good enough as a smoke test.
+     */
+    function probeGlyph(ch) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 128;
+      canvas.height = 128;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const fontSize = 64;
+      const fontsToTry = [
+        'system-ui, -apple-system, "PingFang HK", "PingFang TC", "Noto Sans CJK HK", "Noto Sans HK", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif',
+        'serif'
+      ];
+
+      const results = [];
+      for (const font of fontsToTry) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#000000";
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+        ctx.font = `${fontSize}px ${font}`;
+        const text = ch;
+        ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+        const metrics = ctx.measureText(text);
+        const width = metrics.width;
+
+        // Ink detection
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let ink = 0;
+        for (let i = 0; i < img.length; i += 4) {
+          // non-white pixels
+          if (img[i] < 250 || img[i + 1] < 250 || img[i + 2] < 250) ink++;
+        }
+
+        // Compare with known missing placeholders if measurable
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#000000";
+        ctx.font = `${fontSize}px ${font}`;
+        const boxW = ctx.measureText("\uFFFD").width; // replacement char
+        const tofuW = ctx.measureText("\u25A1").width; // white square often used as empty
+
+        let status = "unknown";
+        // Extremely narrow or zero-ish width often means missing
+        if (width < fontSize * 0.08) status = "fail";
+        // No ink drawn
+        else if (ink < 30) status = "fail";
+        // Very little ink relative to a normal CJK cell
+        else if (ink < 120) status = "unknown";
+        else status = "pass";
+
+        // If width matches replacement-ish and ink is box-like, mark fail/unknown
+        if (status === "pass" && Math.abs(width - boxW) < 0.5 && ink < 400) {
+          status = "unknown";
+        }
+
+        results.push({ font, width, ink, status, boxW, tofuW });
+      }
+
+      // Prefer system-ui result
+      const primary = results[0];
+      // If system fails but serif passes, still uncertain/pass-with-fallback
+      if (primary.status === "fail" && results[1] && results[1].status === "pass") {
+        return { status: "pass", detail: "fallback-serif", probes: results };
+      }
+      return { status: primary.status, detail: primary.status, probes: results };
+    }
+
+    function statusTag(status) {
+      if (status === "pass") return '<span class="tag pass">auto: looks drawn</span>';
+      if (status === "fail") return '<span class="tag fail">auto: empty?</span>';
+      return '<span class="tag unknown">auto: unsure</span>';
+    }
+
+    function planeTag(plane) {
+      return `<span class="tag ${plane.tag}">${plane.id}</span>`;
+    }
+
+    function analyzeString(str) {
+      const chars = [];
+      for (const ch of str) {
+        // skip spaces and simple punctuation for listing, but keep CJK
+        if (ch.trim() === "") continue;
+        const cp = codePointOf(ch);
+        chars.push({ ch, cp });
+      }
+      return chars;
+    }
+
+    /** Manual marks: key = sample index, value = "pass" | "fail" */
+    const manualMarks = {};
+
+    function updateManualSummary() {
+      let pass = 0, fail = 0, unmarked = 0, nonBmp = 0;
+      SAMPLES.forEach((sample, idx) => {
+        const text = sample.ch;
+        const cps = sample.multi
+          ? [...text].map(codePointOf)
+          : [sample.cp != null ? sample.cp : codePointOf(text)];
+        if (cps.some(cp => cp > 0xFFFF)) nonBmp++;
+        const m = manualMarks[idx];
+        if (m === "pass") pass++;
+        else if (m === "fail") fail++;
+        else unmarked++;
+      });
+      document.getElementById("sTotal").textContent = String(SAMPLES.length);
+      document.getElementById("sPass").textContent = String(pass);
+      document.getElementById("sFail").textContent = String(fail);
+      document.getElementById("sUnknown").textContent = String(unmarked);
+      document.getElementById("sNonBmp").textContent = String(nonBmp);
+      window.__lastReport = {
+        when: new Date().toISOString(),
+        ua: navigator.userAgent,
+        pass, fail, unmarked, nonBmp, total: SAMPLES.length,
+        marks: { ...manualMarks }
+      };
+    }
+
+    function setMark(idx, value) {
+      manualMarks[idx] = value;
+      const passBtn = document.querySelector(`[data-mark-pass="${idx}"]`);
+      const failBtn = document.querySelector(`[data-mark-fail="${idx}"]`);
+      const label = document.querySelector(`[data-mark-label="${idx}"]`);
+      if (passBtn && failBtn && label) {
+        passBtn.style.outline = value === "pass" ? "2px solid var(--ok)" : "none";
+        failBtn.style.outline = value === "fail" ? "2px solid var(--bad)" : "none";
+        passBtn.style.background = value === "pass" ? "#e6f4ea" : "#fff";
+        failBtn.style.background = value === "fail" ? "#fdecee" : "#fff";
+        if (value === "pass") {
+          label.innerHTML = '<span class="tag pass">PASS — character shown</span>';
+        } else if (value === "fail") {
+          label.innerHTML = '<span class="tag fail">FAIL — empty / incompatible</span>';
+        } else {
+          label.innerHTML = '<span class="tag unknown">not marked</span>';
+        }
+      }
+      updateManualSummary();
+    }
+
+    function renderEnv() {
+      const el = document.getElementById("env");
+      el.textContent = [
+        navigator.userAgent,
+        `lang=${navigator.language}`,
+        `languages=${(navigator.languages || []).join(",")}`,
+        `platform=${navigator.platform || "?"}`,
+        `devicePixelRatio=${window.devicePixelRatio}`,
+        `screen=${screen.width}x${screen.height}`,
+        `time=${new Date().toISOString()}`
+      ].join("\n");
+    }
+
+    function renderSamples() {
+      const tbody = document.getElementById("rows");
+      tbody.innerHTML = "";
+      const allGlyphs = [];
+
+      SAMPLES.forEach((sample, idx) => {
+        const text = sample.ch;
+        allGlyphs.push(text);
+
+        // multi-char rows
+        const cps = sample.multi
+          ? [...text].map(codePointOf)
+          : [sample.cp != null ? sample.cp : codePointOf(text)];
+
+        const planes = cps.map(planeOf);
+
+        // probe first char only for multi
+        const probeCh = [...text][0];
+        const probe = probeGlyph(probeCh);
+        if (sample.multi) {
+          // if multi, probe each
+          let worst = "pass";
+          for (const c of text) {
+            if (c.trim() === "") continue;
+            const p = probeGlyph(c).status;
+            if (p === "fail") worst = "fail";
+            else if (p === "unknown" && worst === "pass") worst = "unknown";
+          }
+          probe.status = worst;
+        }
+
+        const encBits = cps.map(cp => {
+          const s = String.fromCodePoint(cp);
+          const u8 = utf8Bytes(s);
+          const u16 = utf16Units(s);
+          return {
+            cp,
+            hex: hexCp(cp),
+            u8: [...u8].map(b => b.toString(16).padStart(2, "0")).join(" "),
+            u16: formatUnits(u16),
+            u16count: u16.length,
+            u8count: u8.length
+          };
+        });
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="glyph lg" data-ch="">${text}</span></td>
+          <td>
+            <div><strong>${sample.group}</strong></div>
+            <div class="row-meta">${sample.note || ""}</div>
+          </td>
+          <td>
+            ${planes.map(p => planeTag(p) + " " + p.label).join("<br>")}
+            ${cps.some(cp => cp > 0xFFFF) ? '<div class="row-meta"><strong>non-BMP / 32-bit</strong></div>' : ""}
+          </td>
+          <td class="mono row-meta">
+            ${encBits.map(e =>
+              `${e.hex}<br>UTF-8(${e.u8count}): ${e.u8}<br>UTF-16 units(${e.u16count}): ${e.u16}`
+            ).join("<hr style='border:none;border-top:1px solid #eee;margin:6px 0'>")}
+          </td>
+          <td>
+            <div data-mark-label="${idx}" style="margin-bottom:6px"><span class="tag unknown">not marked</span></div>
+            <div class="controls" style="margin-top:0">
+              <button type="button" data-mark-pass="${idx}">PASS<br><span style="font-weight:500;font-size:0.75rem">I can see it</span></button>
+              <button type="button" data-mark-fail="${idx}">FAIL<br><span style="font-weight:500;font-size:0.75rem">empty / blank</span></button>
+            </div>
+          </td>
+          <td>${statusTag(probe.status)}
+            <div class="row-meta">helper only</div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-mark-pass]").forEach(btn => {
+        btn.addEventListener("click", () => setMark(Number(btn.getAttribute("data-mark-pass")), "pass"));
+      });
+      tbody.querySelectorAll("[data-mark-fail]").forEach(btn => {
+        btn.addEventListener("click", () => setMark(Number(btn.getAttribute("data-mark-fail")), "fail"));
+      });
+
+      // restore marks if any
+      Object.keys(manualMarks).forEach(k => setMark(Number(k), manualMarks[k]));
+
+      document.getElementById("previewDefault").textContent = allGlyphs.join(" ");
+      document.getElementById("previewSerif").textContent = allGlyphs.join(" ");
+      updateManualSummary();
+    }
+
+    function renderCustom() {
+      const raw = document.getElementById("customInput").value;
+      const box = document.getElementById("customResults");
+      if (!raw.trim()) {
+        box.innerHTML = '<p class="muted">No custom input yet.</p>';
+        return;
+      }
+      const chars = analyzeString(raw);
+      if (!chars.length) {
+        box.innerHTML = '<p class="muted">No characters detected.</p>';
+        return;
+      }
+      let html = '<div style="overflow-x:auto"><table><thead><tr><th>Glyph</th><th>Code</th><th>Plane</th><th>UTF-8 / UTF-16</th><th>Heuristic</th></tr></thead><tbody>';
+      for (const { ch, cp } of chars) {
+        const plane = planeOf(cp);
+        const s = String.fromCodePoint(cp);
+        const u8 = [...utf8Bytes(s)].map(b => b.toString(16).padStart(2, "0")).join(" ");
+        const u16 = formatUnits(utf16Units(s));
+        const probe = probeGlyph(ch);
+        html += `<tr>
+          <td><span class="glyph">${ch}</span></td>
+          <td class="mono">${hexCp(cp)}</td>
+          <td>${planeTag(plane)} ${plane.label}${cp > 0xFFFF ? ' · non-BMP' : ''}</td>
+          <td class="mono row-meta">UTF-8: ${u8}<br>UTF-16: ${u16}</td>
+          <td>${statusTag(probe.status)}</td>
+        </tr>`;
+      }
+      html += "</tbody></table></div>";
+      const nonBmpCount = chars.filter(c => c.cp > 0xFFFF).length;
+      html = `<p class="muted">Detected <strong>${chars.length}</strong> char(s), <strong>${nonBmpCount}</strong> non-BMP (“32-bit”).</p>` + html;
+      box.innerHTML = html;
+    }
+
+    function copyReport() {
+      const lines = [];
+      lines.push("HK Rare Chinese Mobile HTML Display Compatibility Report");
+      lines.push("Rule: PASS = character visible; FAIL = empty space / blank / tofu box");
+      lines.push("Time: " + new Date().toISOString());
+      lines.push("UA: " + navigator.userAgent);
+      lines.push("");
+      if (window.__lastReport) {
+        const r = window.__lastReport;
+        lines.push(`Summary (manual): total=${r.total} PASS=${r.pass} FAIL=${r.fail} unmarked=${r.unmarked} nonBmpSamples=${r.nonBmp}`);
+      }
+      lines.push("");
+      lines.push("Samples:");
+      SAMPLES.forEach((sample, idx) => {
+        const text = sample.ch;
+        const cps = sample.multi ? [...text].map(codePointOf) : [sample.cp != null ? sample.cp : codePointOf(text)];
+        const mark = manualMarks[idx] || "unmarked";
+        const auto = probeGlyph([...text][0]).status;
+        lines.push(`- ${text} | ${cps.map(hexCp).join(",")} | ${cps.some(c => c > 0xFFFF) ? "non-BMP" : "BMP"} | manual=${mark.toUpperCase()} | auto=${auto} | ${sample.group} | ${sample.note || ""}`);
+      });
+      const custom = document.getElementById("customInput").value.trim();
+      if (custom) {
+        lines.push("");
+        lines.push("Custom input: " + custom);
+        for (const { ch, cp } of analyzeString(custom)) {
+          lines.push(`- ${ch} | ${hexCp(cp)} | ${cp > 0xFFFF ? "non-BMP" : "BMP"} | (mark manually on device) | auto=${probeGlyph(ch).status}`);
+        }
+      }
+      const text = lines.join("\n");
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Report copied to clipboard.");
+      }).catch(() => {
+        prompt("Copy report manually:", text);
+      });
+    }
+
+    document.getElementById("btnRecheck").addEventListener("click", () => {
+      renderSamples();
+      renderCustom();
+    });
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+    document.getElementById("btnCopyReport").addEventListener("click", copyReport);
+    document.getElementById("customInput").addEventListener("input", renderCustom);
+    document.getElementById("btnMarkAllPass").addEventListener("click", () => {
+      SAMPLES.forEach((_, idx) => setMark(idx, "pass"));
+    });
+    document.getElementById("btnClearMarks").addEventListener("click", () => {
+      Object.keys(manualMarks).forEach(k => delete manualMarks[k]);
+      SAMPLES.forEach((_, idx) => setMark(idx, null));
+      // setMark with null: fix setMark to handle clear
+      SAMPLES.forEach((_, idx) => {
+        delete manualMarks[idx];
+        const passBtn = document.querySelector(`[data-mark-pass="${idx}"]`);
+        const failBtn = document.querySelector(`[data-mark-fail="${idx}"]`);
+        const label = document.querySelector(`[data-mark-label="${idx}"]`);
+        if (passBtn && failBtn && label) {
+          passBtn.style.outline = "none";
+          failBtn.style.outline = "none";
+          passBtn.style.background = "#fff";
+          failBtn.style.background = "#fff";
+          label.innerHTML = '<span class="tag unknown">not marked</span>';
+        }
+      });
+      updateManualSummary();
+    });
+
+    renderEnv();
+    renderSamples();
+    renderCustom();
+  </script>
+</body>
+</html>
